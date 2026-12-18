@@ -26,7 +26,7 @@
 <div class="wrap">
 
 <h1>터져라! 젤리팡팡 개인정보처리방침</h1>
-<p class="sub">시행일: 2026년 9월 3일 · 최종 수정: 2026년 11월 16일(익명 이용 횟수 7-1 추가, 홈페이지 방문 수와 스토어 단추 누름 수 더함)</p>
+<p class="sub">시행일: 2026년 9월 3일 · 최종 수정: 2026년 12월 18일(3-1 차례 알림과 알림 토큰 더함)</p>
 
 <p>‘터져라! 젤리팡팡’(영문명 Pop! JellyPangPang, 이하 ‘이 게임’)은 어린이가 함께 이용하는 게임입니다. 만드는 사람은 아이가 남기는 것을 되도록 적게 두는 것을 원칙으로 삼았습니다. 이 방침은 이 게임이 무엇을 저장하고 무엇을 밖으로 보내는지를 있는 그대로 적습니다.</p>
 
@@ -64,6 +64,23 @@
 </table>
 <p>이 값들은 이용자를 개인적으로 알아볼 수 있는 정보가 아니며, 판이 끝나거나 방을 나가면 보관되지 않습니다.</p>
 
+<h2 id="push">3-1. 차례 알림을 켤 때만 오가는 것(선택)</h2>
+<p>방송인 방의 줄에 서면 ‘내 차례에 알려 드릴까요?’를 한 번 묻습니다. <strong>‘알림 받기’를 누르고 기기의 알림 허락까지 한 사람만</strong> 아래 정보를 보냅니다. 이 기능은 안드로이드와 아이폰·아이패드 앱 1.0.71 판부터 있습니다.</p>
+<table>
+  <tr><th>무엇을</th><td><strong>기기 알림 토큰</strong>. 이 앱이 깔린 기기에 알림을 보낼 수 있게 Google(안드로이드)이나 Apple(아이폰·아이패드)이 만들어 주는 값입니다. 전화번호나 광고 식별자가 아니며, 계정과 잇지 않습니다.</td></tr>
+  <tr><th>왜</th><td>앱을 닫아 두어도 내 차례가 왔다고 알려 주는 데에만 씁니다. 광고나 홍보 알림, 추적에는 쓰지 않습니다.</td></tr>
+  <tr><th>언제, 어디로</th><td>알림을 켠 사람이 줄에 서 있을 때 이 게임의 줄 서버(Cloudflare)로 보냅니다. 차례가 오면 그 서버가 토큰과 알림 글을 Google(Firebase Cloud Messaging)이나 Apple(푸시 알림 서비스)에 넘겨 알림을 띄웁니다.</td></tr>
+  <tr><th>얼마나</th><td>줄 서버는 토큰을 데이터베이스에 저장하지 않고, 줄에 있는 동안과 내 차례 동안만 기억합니다. 줄에서 나가거나, 차례가 끝나거나, 방이 닫히면 지웁니다. 줄에서 기다리다 앱을 닫아 연결이 끊기면 길어도 30분 남짓 뒤에 지웁니다.</td></tr>
+  <tr><th>끄는 법</th><td>기기의 설정 → 알림(또는 앱 정보 → 알림)에서 이 게임의 알림을 끄면 됩니다. 끄면 알림이 오지 않고, 앱을 다시 켠 뒤부터는 토큰도 보내지 않습니다. 알림을 켜지 않아도 줄서기와 모든 놀이를 그대로 할 수 있습니다.</td></tr>
+</table>
+<p>안드로이드에서는 토큰을 만들 때 Google 의 Firebase 가 이 앱 설치에 붙는 번호(Firebase 설치 ID)를 만들어 <a href="https://firebase.google.com/support/privacy">Google 의 방침</a>에 따라 보관합니다. Firebase 의 분석 기능은 꺼 두었습니다.</p>
+<div lang="en">
+<p><strong>Turn notifications (optional) — English</strong><br>
+When you join the line in a streamer’s room, the app asks once whether to notify you on your turn. Only if you tap the button to get notifications and allow them on your device does the app send your <strong>device push token</strong>, a value issued by Google (Android) or Apple (iPhone, iPad) for delivering notifications to this app on your device. This applies to the mobile apps from version 1.0.71.</p>
+<p>We use the token only to tell you that your turn has come, never for advertising, promotions or tracking, and we do not link it to your account. It is sent to our line server (Cloudflare) while you are in line, and passed to Google (Firebase Cloud Messaging) or Apple (Push Notification service) to deliver the notification. The line server does not store it in a database. It keeps the token only while you are in line or taking your turn, and drops it when you leave, your turn ends or the room closes. If you close the app while waiting, it is dropped after about 30 minutes at most.</p>
+<p>To stop, turn off notifications for this game in your device settings. No notifications will arrive, and the app stops sending the token the next time it starts. Everything else works without notifications. On Android, Firebase also creates an installation ID for this app, which Google keeps under <a href="https://firebase.google.com/support/privacy">its own policy</a>. Firebase Analytics is turned off.</p>
+</div>
+
 <h2>4. 구매</h2>
 <p>앱 안에서 풀버전과 꾸미기 묶음을 살 수 있습니다. 결제는 이용하는 스토어(<strong>Google Play</strong> · <strong>App Store</strong> · <strong>Steam</strong>)가 처리하며, 이 게임은 카드 번호 같은 결제 수단 정보를 받지 않습니다.</p>
 <p><strong>구매가 진짜인지 확인하기</strong>: 구매하거나 ‘구매 복원’을 누르면, 스토어가 기기에 준 <strong>구매 확인 값(영수증)</strong>을 이 게임의 서버로 보냅니다. 서버는 Google Play 구매라면 Google Play 에 다시 물어 결제·환불 상태를 확인하고, 영수증의 지문(원래 값으로 되돌릴 수 없게 바꾼 값)·상품·주문 번호·상태·확인 시각을 남깁니다. App Store 구매는 Apple 의 서명을 확인합니다.</p>
@@ -79,6 +96,7 @@
   <tr><th>PeerJS 연결 중계</th><td>두 기기를 직접 잇기 위한 신호를 주고받습니다(peerjs.com). 이 과정에서 인터넷 주소(IP)가 연결 상대와 중계 서버에 노출될 수 있습니다. 이는 인터넷으로 직접 연결하는 모든 서비스에 공통된 기술적 특성입니다.</td></tr>
   <tr><th>Google Play(업데이트 확인·결제)</th><td>새 버전이 있는지는 Google Play 에 직접 묻습니다. 결제는 Google Play 가 처리하고, 구매가 유효한지는 이 게임의 서버가 Google Play 에 다시 물어 확인합니다(4번).</td></tr>
   <tr><th>App Store · Steam(결제)</th><td>아이폰·아이패드에서는 App Store, PC 에서는 Steam 이 결제를 처리합니다. 구매가 유효한지는 이 게임의 서버가 확인합니다(4번).</td></tr>
+  <tr><th>Cloudflare · Google Firebase · Apple 푸시 알림(차례 알림)</th><td>차례 알림을 켠 사람에게만 씁니다. 알림 토큰을 받아 차례가 왔다는 알림을 보냅니다(3-1).</td></tr>
 </table>
 
 <h2>6. 버그 신고</h2>
@@ -108,6 +126,7 @@
   <tr><th>네트워크 상태 확인</th><td>연결이 끊겼을 때 아이에게 알려 주기 위해 씁니다.</td></tr>
   <tr><th>진동</th><td>폭탄을 놓거나 맞았을 때 짧게 떨립니다. 설정에서 끌 수 있습니다.</td></tr>
   <tr><th>Google Play 결제</th><td>풀버전과 꾸미기 묶음 구매에만 씁니다. 결제는 Google Play 가 처리합니다.</td></tr>
+  <tr><th>알림(선택)</th><td>방송인 방에서 ‘알림 받기’를 눌렀을 때만 묻고, 내 차례를 알리는 데에만 씁니다(3-1). 기기 설정에서 끌 수 있습니다.</td></tr>
 </table>
 
 <h2>9. 어린이 보호</h2>
@@ -121,7 +140,7 @@
 </ul>
 
 <h2>10. 보관 기간</h2>
-<p>기기 안 기록은 이용자가 지울 때까지 기기에 남습니다. 계정 정보와 저장된 진행, 계정에 함께 기록한 구매는 <strong>계정을 삭제할 때까지</strong> 보관하며, 삭제하면 곧바로 서버에서 지웁니다(서비스 제공자의 백업에 남은 사본은 그 보존 기간이 지나면 사라집니다). 계정과 이어지지 않은 영수증 지문·상품·주문 번호·상태 기록은 같은 영수증의 중복 사용과 환불을 확인하는 데 필요해 서비스를 운영하는 동안 보관합니다. 영수증 지문과 온라인 대전 연결 번호를 짝지은 기록은 3일이 지나면, IP 별 요청 횟수는 곧 지웁니다. 7-1 의 익명 이용 횟수 합계는 400일이 지나면 지웁니다. 방 정보는 방이 닫히면 사라집니다. 공유된 맵은 이용자가 삭제를 요청할 때까지 보관됩니다.</p>
+<p>기기 안 기록은 이용자가 지울 때까지 기기에 남습니다. 계정 정보와 저장된 진행, 계정에 함께 기록한 구매는 <strong>계정을 삭제할 때까지</strong> 보관하며, 삭제하면 곧바로 서버에서 지웁니다(서비스 제공자의 백업에 남은 사본은 그 보존 기간이 지나면 사라집니다). 계정과 이어지지 않은 영수증 지문·상품·주문 번호·상태 기록은 같은 영수증의 중복 사용과 환불을 확인하는 데 필요해 서비스를 운영하는 동안 보관합니다. 영수증 지문과 온라인 대전 연결 번호를 짝지은 기록은 3일이 지나면, IP 별 요청 횟수는 곧 지웁니다. 7-1 의 익명 이용 횟수 합계는 400일이 지나면 지웁니다. 차례 알림 토큰은 줄에서 나가거나 차례가 끝나면 지우고, 연결이 끊긴 채 기다리면 길어도 30분 남짓 뒤에 지웁니다(3-1). 방 정보는 방이 닫히면 사라집니다. 공유된 맵은 이용자가 삭제를 요청할 때까지 보관됩니다.</p>
 
 <h2>11. 이용자의 권리 · 계정 삭제</h2>
 <p>이용자와 보호자는 언제든지 계정을 지울 수 있습니다.</p>
